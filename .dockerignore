@@ -1,0 +1,15 @@
+# 忽略 MySQL 数据目录
+mysql_data/
+*.sock
+
+# 忽略 Redis、RabbitMQ 数据
+redis_data/
+rabbitmq_data/
+
+# 忽略 Git
+.git
+.gitignore
+
+# 忽略本地构建缓存
+node_modules/
+*.log

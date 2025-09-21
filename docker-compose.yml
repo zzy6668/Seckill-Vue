@@ -1,0 +1,53 @@
+version: "3.9"
+
+services:
+  # 开发默认启动：Redis
+  redis:
+    image: redis:7
+    container_name: redis_seckill
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # 开发默认启动：RabbitMQ
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq_seckill
+    ports:
+      - "5672:5672"
+      - "15672:15672" # 管理页面 http://localhost:15672
+    environment:
+      - RABBITMQ_DEFAULT_USER=ez
+      - RABBITMQ_DEFAULT_PASS=123456
+
+  # 全容器模式专用（不默认启动）：MySQL
+  mysql:
+    image: mysql:8
+    container_name: mysql_seckill
+    environment:
+      - MYSQL_ROOT_PASSWORD=123456
+      - MYSQL_DATABASE=seckill
+    ports:
+      - "3307:3306" # 宿主机3307 -> 容器3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+    profiles: ["all"]
+
+  # 全容器模式专用（不默认启动）：后端应用
+  app:
+    build: .
+    container_name: seckill_app
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config.docker.yaml:/app/config.yaml
+    depends_on:
+      - mysql
+      - redis
+      - rabbitmq
+    profiles: ["all"]
+
+volumes:
+  mysql_data:
+  redis_data:

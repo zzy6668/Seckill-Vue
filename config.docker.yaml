@@ -1,0 +1,19 @@
+database:
+  dsn: "root:123456@tcp(mysql:3306)/seckill?charset=utf8mb4&parseTime=True&loc=Local"
+  max_open_conns: 100
+  max_idle_conns: 20
+  log_level: "info"
+
+redis:
+  addr: "redis:6379"  # 容器内通过服务名访问
+  password: ""        # 如需密码可在 redis 配置中添加
+  db: 0
+  pool_size: 16
+
+rabbitmq:
+  host: "rabbitmq"
+  port: 5672
+  username: "ez"
+  password: "123456"
+
+
